@@ -1,0 +1,216 @@
+// Calendar Settings Component - Dark Theme
+
+.calendar-settings {
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 2rem 0;
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+
+  &__filters {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid #334155;
+  }
+
+  // Event Type Badge
+  .event-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 2px solid;
+    transition: all 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    &--general {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+    }
+
+    &--enrollment {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.1);
+      color: #3b82f6;
+    }
+
+    &--exam {
+      border-color: #1d4ed8;
+      background: rgba(29, 78, 216, 0.1);
+      color: #60a5fa;
+    }
+
+    &--holiday {
+      border-color: #1e40af;
+      background: rgba(30, 64, 175, 0.1);
+      color: #3b82f6;
+    }
+
+    &--meeting {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.1);
+      color: #60a5fa;
+    }
+
+    &--other {
+      border-color: #1e3a8a;
+      background: rgba(30, 58, 138, 0.1);
+      color: #3b82f6;
+    }
+  }
+
+  // Date Badge
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    border: 1px solid #3b82f6;
+
+    &--upcoming {
+      background: rgba(34, 197, 94, 0.1);
+      color: #4ade80;
+      border-color: #22c55e;
+    }
+
+    &--past {
+      background: rgba(100, 116, 139, 0.1);
+      color: #94a3b8;
+      border-color: #64748b;
+    }
+  }
+
+  // Event Card
+  .event-card {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border-left: 4px solid #3b82f6;
+    border: 1px solid #334155;
+    border-left: 4px solid #3b82f6;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateX(4px);
+      box-shadow: 0 6px 12px rgba(59, 130, 246, 0.2);
+      border-color: #3b82f6;
+    }
+
+    &__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    &__title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    &__meta {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    &__description {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+  }
+}
+
+// Stats Card for Calendar
+.calendar-stats-card {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid #334155;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(59, 130, 246, 0.2);
+  }
+
+  &__label {
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #60a5fa;
+    line-height: 1;
+  }
+}
+
+.calendar-settings .container { background: #ffffff; border-radius: 12px; padding: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.06); }
+.calendar-settings .btn,
+.calendar-settings .btn--primary,
+.calendar-settings .btn--success,
+.calendar-settings .btn--danger,
+.calendar-settings .btn--ghost,
+.calendar-settings .delete-btn,
+.calendar-settings .edit-btn { background: #000000 !important; color: #ffffff !important; border: 1px solid #000000 !important; box-shadow: none; }

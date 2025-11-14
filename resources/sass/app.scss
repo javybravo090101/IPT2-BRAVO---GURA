@@ -7,3 +7,20 @@
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
 @import 'example';
+@import 'navbar';
+@import 'auth';
+@import 'layout';
+@import 'dashboard';
+@import 'lists';
+@import 'reports';
+@import 'settings';
+@import 'theme';
+
+// Component-specific SCSS files
+@import 'calendar-settings';
+@import 'course-settings';
+@import 'department-settings';
+@import 'academic-year-settings';
+@import 'archive-settings';
+@import 'user-profile';
+@import 'my-profile';

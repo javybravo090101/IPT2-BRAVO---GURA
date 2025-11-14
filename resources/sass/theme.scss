@@ -1,0 +1,49 @@
+/* Dark mode overrides using .theme-dark on the <html> element */
+.theme-dark {
+  /* Base */
+  body { background: #0f172a; color: #e5e7eb; }
+
+  /* Shells */
+  .layout { background: #0f172a; }
+  .dashboard, .list-page, .reports, .settings, .auth { background: #0f172a; }
+
+  /* Cards/containers */
+  .dashboard .container,
+  .list-page .container,
+  .reports .container,
+  .settings .container,
+  .auth .container {
+    background: #0b1220 !important;
+    color: #e5e7eb;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  }
+
+  /* Panels */
+  .panel { background: #0b1220; border-color: #1f2937; }
+  .panel__title { color: #d1d5db; }
+
+  /* Tables */
+  .table thead { background: #1f2937; color: #e5e7eb; }
+  .table tbody tr:nth-child(even) { background: #0b1220; }
+  .table tbody tr:hover { background: #111827; }
+  .table td { border-bottom-color: #1f2937; color: #e5e7eb; }
+
+  /* Inputs */
+  input, select, textarea { background: #0b1220; color: #e5e7eb; border-color: #374151; }
+  input::placeholder, textarea::placeholder { color: #9ca3af; }
+
+  /* Buttons */
+  .btn--ghost { background: #111827; color: #e5e7eb; }
+  .btn--ghost:hover { background: #1f2937; }
+
+  /* Navbar */
+  .navbar { background: #0b1220; }
+  .navbar__link { color: #c7d2fe; }
+  .navbar__link:hover { background: rgba(255,255,255,0.08); }
+  .navbar__menu { background: #0b1220; color: #e5e7eb; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+  .navbar__menu-item { color: #e5e7eb; }
+  .navbar__menu-item:hover { background: #1f2937; }
+
+  /* Auth footer */
+  .auth__footer { background: #0b1220; color: #c7d2fe; }
+}

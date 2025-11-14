@@ -21,6 +21,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'photo_url',
+        'background_url',
+        'bio',
+        'phone',
+        'address',
+        'date_of_birth',
+        'two_factor_enabled',
     ];
 
     /**
@@ -40,5 +47,28 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'two_factor_enabled' => 'boolean',
     ];
+
+    /**
+     * Get the activity logs for the user.
+     */
+    public function activityLogs()
+    {
+        return $this->hasMany(ActivityLog::class)->latest();
+    }
+
+    /**
+     * Log user activity
+     */
+    public function logActivity($action, $description = null, $metadata = [])
+    {
+        return $this->activityLogs()->create([
+            'action' => $action,
+            'ip_address' => request()->ip(),
+            'user_agent' => request()->userAgent(),
+            'description' => $description,
+            'metadata' => !empty($metadata) ? $metadata : null,
+        ]);
+    }
 }

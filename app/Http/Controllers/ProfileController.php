@@ -14,7 +14,9 @@ class ProfileController extends Controller
      */
     public function index()
     {
-        //
+        // Return all profiles
+        $profiles = Profile::all();
+        return response()->json($profiles);
     }
 
     /**
@@ -63,14 +65,10 @@ class ProfileController extends Controller
      * @param  \App\Models\Profile  $profile
      * @return \Illuminate\Http\Response
      */
+    // Keep a show method if needed later; for now use index() to list all.
     public function show(Profile $profile)
     {
-        // Fetch all profiles from the database
-        $profiles = Profile::all();
-
-
-        // Return profiles as JSON
-        return response()->json($profiles);
+        return response()->json($profile);
     }
 
     /**
@@ -82,7 +80,30 @@ class ProfileController extends Controller
      */
     public function update(Request $request, Profile $profile)
     {
-        //
+        $validated = $request->validate([
+            'fname' => 'required|string|max:255',
+            'lname' => 'required|string|max:255',
+            'email' => 'required|email|unique:profiles,email,' . $profile->id,
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string',
+            'age' => 'nullable|integer|min:0',
+            'gender' => 'nullable|string',
+        ]);
+
+        $profile->update([
+            'fname' => $validated['fname'],
+            'lname' => $validated['lname'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'age' => $validated['age'] ?? null,
+            'gender' => $validated['gender'] ?? null,
+        ]);
+
+        return response()->json([
+            'message' => 'Profile updated successfully',
+            'profile' => $profile->fresh(),
+        ]);
     }
 
     /**
@@ -93,6 +114,7 @@ class ProfileController extends Controller
      */
     public function destroy(Profile $profile)
     {
-        //
+        $profile->delete();
+        return response()->json(['message' => 'Profile deleted successfully']);
     }
 }

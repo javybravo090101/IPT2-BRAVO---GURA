@@ -1,0 +1,184 @@
+// Academic Year Settings Component - Dark Theme
+
+.academic-year-settings {
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 2rem 0;
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+
+  &__filters {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid #334155;
+  }
+
+  // Current Year Banner
+  .current-year-banner {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+
+    &__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    &__title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    &__subtitle {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+  }
+
+  // Year Row Highlight
+  .year-row {
+    transition: all 0.2s ease;
+
+    &--current {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+      border-left: 4px solid #3b82f6;
+    }
+
+    &:hover {
+      background: #1e293b;
+    }
+  }
+
+  // Current Year Indicator
+  .current-year-indicator {
+    font-size: 11px;
+    color: #60a5fa;
+    font-weight: 600;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // Semester Badge
+  .semester-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+    border: 1px solid #3b82f6;
+  }
+
+  // Status Badge
+  .status-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &--active {
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+      border: 1px solid #3b82f6;
+    }
+
+    &--upcoming {
+      background: rgba(34, 197, 94, 0.1);
+      color: #4ade80;
+      border: 1px solid #22c55e;
+    }
+
+    &--past {
+      background: rgba(100, 116, 139, 0.1);
+      color: #94a3b8;
+      border: 1px solid #64748b;
+    }
+  }
+}
+
+// Academic Year Stats Card
+.academic-year-stats-card {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid #334155;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(59, 130, 246, 0.2);
+  }
+
+  &__label {
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #60a5fa;
+    line-height: 1;
+  }
+}
+
+.academic-year-settings .container { background: #ffffff; border-radius: 12px; padding: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.06); }
+.academic-year-settings .btn,
+.academic-year-settings .btn--primary,
+.academic-year-settings .btn--success,
+.academic-year-settings .btn--danger,
+.academic-year-settings .btn--ghost,
+.academic-year-settings .delete-btn,
+.academic-year-settings .edit-btn { background: #000000 !important; color: #ffffff !important; border: 1px solid #000000 !important; box-shadow: none; }

@@ -1,0 +1,283 @@
+// My Profile - Minimalist & User-Friendly Design
+
+.my-profile {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+
+  &__container {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    overflow: visible;
+  }
+
+  // Header Section
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  &__avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ef4444; // red circle like screenshot
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #e5e7eb;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__initial {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  &__email {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  // Message
+  &__message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    animation: slideIn 0.3s ease-out;
+
+    &--success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    &--error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // Sections
+  &__section {
+    margin-bottom: 2rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: var(--text-primary);
+  }
+
+  // Form
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &__form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  &__input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.938rem;
+    background: #ffffff;
+    color: #111827;
+    transition: all 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    &::placeholder {
+      color: var(--text-tertiary);
+    }
+  }
+
+  &__hint {
+    font-size: 0.813rem;
+    color: var(--text-secondary);
+  }
+
+  // Upload
+  &__upload {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__upload-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  &__upload-input {
+    display: none;
+  }
+
+  &__upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    background: #ffffff;
+    border: 2px dashed #e5e7eb;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.938rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    max-width: fit-content;
+
+    &:hover {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.05);
+    }
+  }
+
+  &__upload-hint {
+    font-size: 0.813rem;
+    color: var(--text-secondary);
+  }
+
+  // Modal for Change Password
+  &__modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  &__modal {
+    width: 420px;
+    max-width: calc(100% - 2rem);
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1rem 1.25rem 1.25rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  // Responsive
+  @media (max-width: 640px) {
+    padding: 1rem;
+
+    &__container {
+      padding: 1.5rem;
+    }
+
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    &__avatar-section {
+      width: 100%;
+    }
+
+    &__avatar {
+      width: 60px;
+      height: 60px;
+    }
+
+    &__initial {
+      font-size: 1.5rem;
+    }
+
+    &__name {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// Dark theme overrides
+[data-theme="dark"] {
+  .my-profile {
+    &__message {
+      &--success {
+        background: #064e3b;
+        color: #a7f3d0;
+        border-color: #065f46;
+      }
+
+      &--error {
+        background: #7f1d1d;
+        color: #fecaca;
+        border-color: #991b1b;
+      }
+    }
+  }
+}

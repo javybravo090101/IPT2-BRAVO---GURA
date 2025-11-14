@@ -14,6 +14,14 @@ window.axios = require('axios');
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
+// Attach Authorization header from localStorage token if present
+try {
+    const t = localStorage.getItem('token');
+    if (t) {
+        window.axios.defaults.headers.common['Authorization'] = `Bearer ${t}`;
+    }
+} catch (e) {}
+
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
  * for events that are broadcast by Laravel. Echo and event broadcasting
